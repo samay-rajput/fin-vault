@@ -122,9 +122,7 @@ public class AccountDAO {
         String checkSql = "SELECT balance FROM accounts WHERE account_id = ?";
         String debitSql = "UPDATE accounts SET balance = balance - ? WHERE account_id = ?";
         String creditSql = "UPDATE accounts SET balance = balance + ? WHERE account_id = ?";
-
         Connection conn = null;
-
         try {
             conn = DBConnection.getConnection();
             conn.setAutoCommit(false);
@@ -172,5 +170,4 @@ public class AccountDAO {
             }
         }
     }
-
 }
