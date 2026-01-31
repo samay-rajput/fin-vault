@@ -1,29 +1,74 @@
+import java.util.Scanner;
+
 public class Main {
+
     public static void main(String[] args) {
 
+        Scanner sc = new Scanner(System.in);
         AccountDAO dao = new AccountDAO();
 
-        try {
+        while (true) {
+            System.out.println("\n=== FinVault CLI ===");
+            System.out.println("1. Check Balance");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+            System.out.println("4. Transfer");
+            System.out.println("5. Exit");
+            System.out.print("Choose option: ");
 
-            double balanceOf1 = dao.getBalance(1);
-            double balanceOf3 = dao.getBalance(3);
+            int choice = sc.nextInt();
 
-            System.out.println("Balance before tranfer, User 1: " + balanceOf1 + "User 2: " + balanceOf3);
+            try {
+                switch (choice) {
 
-            dao.transfer(1, 3, 30.35 );
-            
-            double balanceOf1After = dao.getBalance(1);
-            double balanceOf3After = dao.getBalance(3);
+                    case 1 -> {
+                        System.out.print("Enter account ID: ");
+                        int accId = sc.nextInt();
+                        double balance = dao.getBalance(accId);
+                        System.out.println("Balance: " + balance);
+                    }
 
-            System.out.println("Balance after tranfer, User 1: " + balanceOf1After + "User 2: " + balanceOf3After);
+                    case 2 -> {
+                        System.out.print("Enter account ID: ");
+                        int accId = sc.nextInt();
+                        System.out.print("Enter amount: ");
+                        double amount = sc.nextDouble();
+                        dao.deposit(accId, amount);
+                        System.out.println("Deposit successful");
+                    }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+                    case 3 -> {
+                        System.out.print("Enter account ID: ");
+                        int accId = sc.nextInt();
+                        System.out.print("Enter amount: ");
+                        double amount = sc.nextDouble();
+                        dao.withdraw(accId, amount);
+                        System.out.println("Withdrawal successful");
+                    }
+
+                    case 4 -> {
+                        System.out.print("From account ID: ");
+                        int from = sc.nextInt();
+                        System.out.print("To account ID: ");
+                        int to = sc.nextInt();
+                        System.out.print("Enter amount: ");
+                        double amount = sc.nextDouble();
+                        dao.transfer(from, to, amount);
+                        System.out.println("Transfer successful");
+                    }
+
+                    case 5 -> {
+                        System.out.println("Exiting FinVault.");
+                        sc.close();
+                        return;
+                    }
+
+                    default -> System.out.println("Invalid choice");
+                }
+
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         }
     }
 }
-
-
-
-
-
