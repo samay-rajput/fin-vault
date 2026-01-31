@@ -23,4 +23,47 @@ public class AccountDAO {
             }
         }
     }
+
+    public void deposit(int accountId, double amount) throws SQLException {
+
+    String sql = "UPDATE accounts SET balance = balance + ? WHERE account_id = ?";
+
+    Connection conn = null;
+
+    try {
+        conn = DBConnection.getConnection();
+
+        // 1. start transaction
+        conn.setAutoCommit(false);
+
+        PreparedStatement stmt = conn.prepareStatement(sql);
+        stmt.setDouble(1, amount);
+        stmt.setInt(2, accountId);
+
+        int rows = stmt.executeUpdate();
+
+        if (rows == 0) {
+            throw new SQLException("Account not found!");
+        }
+
+        // 2. save changes
+        conn.commit();
+
+    } catch (SQLException e) {
+
+        // 3. undo changes if error
+        if (conn != null) {
+            conn.rollback();
+        }
+        throw e;
+
+    } finally {
+
+        // 4. clean up
+        if (conn != null) {
+            conn.close();
+        }
+    }
+}
+
 }
