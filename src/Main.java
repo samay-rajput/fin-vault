@@ -4,19 +4,18 @@ public class Main {
         AccountDAO dao = new AccountDAO();
 
         try {
-            double balance = dao.getBalance(1); // use your actual account_id
-            System.out.println("Balance: " + balance);
 
-            dao.deposit(1, 1000); 
+            double balanceOf1 = dao.getBalance(1);
+            double balanceOf3 = dao.getBalance(3);
 
-            double newBalance = dao.getBalance(1);
-            System.out.println("balance after deposit: " + newBalance);
+            System.out.println("Balance before tranfer, User 1: " + balanceOf1 + "User 2: " + balanceOf3);
+
+            dao.transfer(1, 3, 30.35 );
             
-            dao.withdraw(1, 2.34);
-            
-            double newBalanceWithdraw = dao.getBalance(1);
+            double balanceOf1After = dao.getBalance(1);
+            double balanceOf3After = dao.getBalance(3);
 
-            System.out.println("balance after withdraw: " + newBalanceWithdraw);
+            System.out.println("Balance after tranfer, User 1: " + balanceOf1After + "User 2: " + balanceOf3After);
 
         } catch (Exception e) {
             e.printStackTrace();

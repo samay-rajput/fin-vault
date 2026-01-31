@@ -111,12 +111,66 @@ public class AccountDAO {
             throw e;
 
         } finally {
-
             if (conn != null) {
                 conn.close();
             }
         }
     }
 
+    public void transfer(int fromAccount, int toAccount, double amount) throws SQLException {
+
+        String checkSql = "SELECT balance FROM accounts WHERE account_id = ?";
+        String debitSql = "UPDATE accounts SET balance = balance - ? WHERE account_id = ?";
+        String creditSql = "UPDATE accounts SET balance = balance + ? WHERE account_id = ?";
+
+        Connection conn = null;
+
+        try {
+            conn = DBConnection.getConnection();
+            conn.setAutoCommit(false);
+
+            // 1. check sender balance
+            PreparedStatement checkStmt = conn.prepareStatement(checkSql);
+            checkStmt.setInt(1, fromAccount);
+            ResultSet rs = checkStmt.executeQuery();
+
+            if (!rs.next()) {
+                throw new SQLException("Sender account not found");
+            }
+
+            double senderBalance = rs.getDouble("balance");
+            if (senderBalance < amount) {
+                throw new SQLException("Insufficient balance in sender's account.");
+            }
+
+            // 2. debit sender
+            PreparedStatement debitStmt = conn.prepareStatement(debitSql);
+            debitStmt.setDouble(1, amount);
+            debitStmt.setInt(2, fromAccount);
+            debitStmt.executeUpdate();
+
+            // 3. credit receiver
+            PreparedStatement creditStmt = conn.prepareStatement(creditSql);
+            creditStmt.setDouble(1, amount);
+            creditStmt.setInt(2, toAccount);
+            creditStmt.executeUpdate();
+
+            // 4. commit both
+            conn.commit();
+
+        } catch (SQLException e) {
+
+            if (conn != null) {
+                conn.rollback();
+            }
+            throw e;
+
+        } finally {
+
+            if (conn != null) {
+                conn.close();
+            }
+        }
+    }
 
 }
