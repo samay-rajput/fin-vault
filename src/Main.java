@@ -11,6 +11,13 @@ public class Main {
 
             double newBalance = dao.getBalance(1);
             System.out.println("balance after deposit: " + newBalance);
+            
+            dao.withdraw(1, 2.34);
+            
+            double newBalanceWithdraw = dao.getBalance(1);
+
+            System.out.println("balance after withdraw: " + newBalanceWithdraw);
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -21,5 +28,3 @@ public class Main {
 
 
 
-// javac -cp ".;../lib/mysql-connector-j-9.6.0.jar" *.java
-// java -cp ".;../lib/mysql-connector-j-9.6.0.jar" Main
